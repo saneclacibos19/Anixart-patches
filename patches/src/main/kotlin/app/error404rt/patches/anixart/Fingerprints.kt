@@ -137,6 +137,8 @@ object InterstitialShowFingerprint : Fingerprint(
 
 private const val STREAMING_CONTROLLER =
     "Lcom/swiftsoft/anixartd/ui/controller/main/streaming/ReleaseStreamingPlatformUiController"
+private const val RELEASE_ENTITY =
+    "Lcom/swiftsoft/anixartd/database/entity/release/Release;"
 
 internal object StreamingResultsFingerprint : Fingerprint(
     definingClass = STREAMING_CONTROLLER + ";",
@@ -144,4 +146,15 @@ internal object StreamingResultsFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("J", "Ljava/util/List;", "Z", "J", STREAMING_CONTROLLER + "\$Listener;"),
     strings = listOf("releaseThirdPartyPlatform"),
+)
+
+/**
+ * Release.isThirdPartyPlatformsDisabled(): Z. ReleaseWatchAccess treats a release with
+ * third-party platforms disabled as restricted, which makes EpisodesPresenter refuse to play
+ * or download episodes. Forcing it to false keeps the watch access unrestricted.
+ */
+internal object ThirdPartyPlatformsDisabledFingerprint : Fingerprint(
+    definingClass = RELEASE_ENTITY,
+    name = "isThirdPartyPlatformsDisabled",
+    returnType = "Z",
 )
