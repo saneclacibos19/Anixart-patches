@@ -1,3 +1,17 @@
+## [2.2.0](https://github.com/saneclacibos19/Anixart-patches/compare/v2.1.1...v2.2.0) (2026-12-20)
+
+### ✨ New Features
+
+* support Anixart 11.1 ([1eb7194](https://github.com/saneclacibos19/Anixart-patches/commit/1eb71940548ee4eb47da37b77d5e991ae1f8c4f2))
+
+## [2.1.1](https://github.com/saneclacibos19/Anixart-patches/releases/tag/v2.1.1) (2026-11-23)
+
+* Compile the patch bundle for Java 17 so current Morphe versions can load it.
+
+## [2.1.0](https://github.com/saneclacibos19/Anixart-patches/releases/tag/v2.1.0) (2026-11-23)
+
+* Always show other sources on the Anixart 10.5 streaming results screen.
+
 ## [2.0.0](https://github.com/Error404rt/Anixart-patches/compare/v1.0.0...v2.0.0) (2026-10-17)
 
 ### ⚠ BREAKING CHANGES
