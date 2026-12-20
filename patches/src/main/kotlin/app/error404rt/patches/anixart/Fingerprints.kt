@@ -11,6 +11,10 @@ private const val DISPLAY_COMPAT = "Lcom/swiftsoft/anixartd/utils/ui/DisplayComp
 private const val VIEWPORT_SIZE_CALCULATOR =
     "Lcom/swiftsoft/anixartd/utils/ui/ViewportSizeCalculator;"
 private const val MAIN_ACTIVITY = "Lcom/swiftsoft/anixartd/ui/activity/MainActivity;"
+private const val VISIBILITY_EVENT =
+    "Lcom/swiftsoft/anixartd/utils/events/lI1lIl11Il;"
+private const val REFRESH_EVENT =
+    "Lcom/swiftsoft/anixartd/utils/events/IlIlIlIlI1;"
 
 internal const val MAIN_PRESENTER =
     "Lcom/swiftsoft/anixartd/presentation/main/MainPresenter;"
@@ -43,6 +47,27 @@ object MainActivityOnCreateFingerprint : Fingerprint(
     name = "onCreate",
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
+)
+
+/**
+ * MainActivity.Il111llIll(lI1lIl11Il): fragment visibility handler. It shows the banner strip
+ * (height 50dp, "Реклама" label, BannerAdView visible) when the ad gate is true and the main
+ * fragment becomes hidden. Patched to always take the hide-strip branch.
+ */
+object MainActivityVisibilityEventFingerprint : Fingerprint(
+    definingClass = MAIN_ACTIVITY,
+    returnType = "V",
+    parameters = listOf(VISIBILITY_EVENT),
+)
+
+/**
+ * MainActivity.ll1Il11IIl(IlIlIlIlI1): banner refresh handler, only reloads the banner ad.
+ * Patched to return immediately.
+ */
+object MainActivityRefreshEventFingerprint : Fingerprint(
+    definingClass = MAIN_ACTIVITY,
+    returnType = "V",
+    parameters = listOf(REFRESH_EVENT),
 )
 
 /**

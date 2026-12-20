@@ -73,6 +73,31 @@ val anixartAdsPatch = bytecodePatch(
 
             DisplayCompatStripFingerprint.method.addInstructions(0, "return-void")
             ViewportStripFingerprint.method.addInstructions(0, "return-void")
+
+            // The fragment visibility handler shows the strip when the ad gate is true.
+            // Force it to always take the hide-strip branch as well.
+            MainActivityVisibilityEventFingerprint.method.let { method ->
+                val instructions = method.implementation!!.instructions.toList()
+                val callIndex = instructions.indexOfFirst { instruction ->
+                    val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                    reference?.definingClass == MAIN_PRESENTER && reference.name == AD_PREDICATE_METHOD
+                }
+                if (callIndex < 0) {
+                    throw PatchException("MainActivity visibility handler: ad predicate call not found")
+                }
+                val moveResult = instructions.getOrNull(callIndex + 1) as? OneRegisterInstruction
+                    ?: throw PatchException("MainActivity visibility handler: ad predicate result not found")
+                val register = moveResult.registerA
+                val branchIndex = (callIndex + 2 until instructions.size).firstOrNull { index ->
+                    val instruction = instructions[index]
+                    instruction.opcode == Opcode.IF_NEZ &&
+                        (instruction as? OneRegisterInstruction)?.registerA == register
+                } ?: throw PatchException("MainActivity visibility handler: ad predicate branch not found")
+                method.addInstructions(branchIndex, "const/4 v" + register + ", 0x0")
+            }
+
+            // The banner refresh handler only reloads the banner ad; stop it completely.
+            MainActivityRefreshEventFingerprint.method.addInstructions(0, "return-void")
         }
 
         // 2) Kodik pre-roll: finish the ad activity the same way a completed ad does.
