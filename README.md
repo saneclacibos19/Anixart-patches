@@ -18,7 +18,7 @@
 
 **🎯 Supported versions:**
 
-| 10.5 |
+| 11.1 |
 | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -32,19 +32,19 @@
 
 ### Always show other sources
 
-Патч для Anixart 10.5 добавляет кнопку «Искать другие варианты» к результатам поиска, даже когда приложение показывает только официальные сервисы. Кнопка запускает штатный поиск. Патч не меняет сетевые настройки и не гарантирует доступность видео у конкретного источника.
+Патч для Anixart 11.1 добавляет кнопку «Искать другие варианты» к результатам поиска, даже когда приложение показывает только официальные сервисы. Кнопка запускает штатный поиск. Патч не меняет сетевые настройки и не гарантирует доступность видео у конкретного источника.
 
 ## 📱 Совместимость
 
-- **Актуальный релиз:** v2.1.1
-- **Версия:** 10.5
+- **Актуальный релиз:** v2.2.0
+- **Версия:** 11.1
 - **Патчи:** Always show other sources, Remove ads
 
-Для Anixart 10.0 используйте предыдущий релиз [v1.0.0](https://github.com/Error404rt/Anixart-patches/releases/tag/v1.0.0).
+Для Anixart 10.5 используйте предыдущий релиз [v2.1.1](https://github.com/saneclacibos19/Anixart-patches/releases/tag/v2.1.1), для Anixart 10.0 — [v1.0.0](https://github.com/Error404rt/Anixart-patches/releases/tag/v1.0.0).
 
 ## 🚀 Установка
 
-1. Установите оригинальный **Anixart 10.5**.
+1. Установите оригинальный **Anixart 11.1**.
 2. Откройте Morphe Manager.
 3. Нажмите [Open in Morphe](https://morphe.software/add-source?github=saneclacibos19/Anixart-patches) или добавьте вручную https://github.com/saneclacibos19/Anixart-patches.
 4. Проверьте, что выбраны **Always show other sources** и **Remove ads**.

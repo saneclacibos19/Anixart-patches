@@ -14,6 +14,7 @@ val anixartOtherSourcesPatch = bytecodePatch(
 
     execute {
         // p4 is isThirdPartyPlatformsDisabled in buildModels(long, List, boolean, long, Listener).
-        StreamingResultsFingerprint.method.addInstructions(0, "const/16 p4, 0x0")
+        // In 11.1 a non-zero value adds the "Искать другие варианты" model.
+        StreamingResultsFingerprint.method.addInstructions(0, "const/16 p4, 0x1")
     }
 }
