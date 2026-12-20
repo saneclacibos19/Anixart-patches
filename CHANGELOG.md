@@ -1,3 +1,9 @@
+## [2.3.0](https://github.com/saneclacibos19/Anixart-patches/compare/v2.2.1...v2.3.0) (2026-12-20)
+
+### ✨ New Features
+
+* add Remove telemetry patch and fix third-party playback ([6f37a83](https://github.com/saneclacibos19/Anixart-patches/commit/6f37a834cbd5ec33f0f5e43d51db5e03623213e6))
+
 ## [2.2.1](https://github.com/saneclacibos19/Anixart-patches/compare/v2.2.0...v2.2.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
