@@ -4,6 +4,8 @@
 
 Патч-пакет создан **Error404rt** на базе Morphe Patches.
 
+Текущие исходники поддерживают **Anixart 11.1 и 11.2**. Для 11.2 пока нужна локальная сборка MPP: опубликованный релиз v2.3.1 рассчитан на 11.1.
+
 [🇷🇺 Русский](README.md) | [🇬🇧 English](README.en.md)
 
 [![Add to Morphe](https://img.shields.io/badge/Morphe-Add%20Source-00A8FF?style=for-the-badge)](https://morphe.software/add-source?github=saneclacibos19/Anixart-patches)
@@ -33,7 +35,7 @@
 
 ### Always show other sources
 
-Патч для Anixart 11.1 добавляет кнопку «Искать другие варианты» к результатам поиска, даже когда приложение показывает только официальные сервисы. Кнопка запускает штатный поиск. Патч не меняет сетевые настройки и не гарантирует доступность видео у конкретного источника.
+Патч для Anixart 11.1 и 11.2 добавляет кнопку «Искать другие варианты» к результатам поиска, даже когда приложение показывает только официальные сервисы. Кнопка запускает штатный поиск. Патч не меняет сетевые настройки и не гарантирует доступность видео у конкретного источника.
 
 ### Remove telemetry
 
@@ -41,18 +43,18 @@
 
 ## 📱 Совместимость
 
-- **Актуальный релиз:** v2.3.0
-- **Версия:** 11.1
+- **Опубликованный релиз:** v2.3.1 (Anixart 11.1)
+- **Версии в текущих исходниках:** 11.1, 11.2
 - **Патчи:** Always show other sources, Remove ads, Remove telemetry
 
 Для Anixart 10.5 используйте предыдущий релиз [v2.1.1](https://github.com/saneclacibos19/Anixart-patches/releases/tag/v2.1.1), для Anixart 10.0 — [v1.0.0](https://github.com/Error404rt/Anixart-patches/releases/tag/v1.0.0).
 
 ## 🚀 Установка
 
-1. Установите оригинальный **Anixart 11.1**.
+1. Подготовьте оригинальный APK **Anixart 11.1 или 11.2**.
 2. Откройте Morphe Manager.
 3. Нажмите [Open in Morphe](https://morphe.software/add-source?github=saneclacibos19/Anixart-patches) или добавьте вручную https://github.com/saneclacibos19/Anixart-patches.
-4. Проверьте, что выбраны **Always show other sources**, **Remove ads** и **Remove telemetry**.
+4. Для **11.2** импортируйте MPP, собранный из текущих исходников по инструкции ниже. Проверьте, что выбраны **Always show other sources**, **Remove ads** и **Remove telemetry**.
 5. Соберите и установите пропатченное приложение.
 
 ## 🛠️ Разработка

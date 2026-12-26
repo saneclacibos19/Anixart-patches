@@ -2,7 +2,7 @@
 
 Watch anime without ads and distractions. 🍿
 
-Release v2.3.0 supports **Anixart 11.1**. Previous releases remain available for **Anixart 10.5** (v2.1.1) and **Anixart 10.0** (v1.0.0).
+The current sources support **Anixart 11.1 and 11.2**. For 11.2, build the MPP locally until a new release is published: release v2.3.1 supports 11.1. Previous releases remain available for **Anixart 10.5** (v2.1.1) and **Anixart 10.0** (v1.0.0).
 
 Patch bundle created by **Error404rt** using Morphe Patches.
 
@@ -35,7 +35,7 @@ Patch bundle created by **Error404rt** using Morphe Patches.
 
 ### Always show other sources
 
-This patch for Anixart 11.1 shows **Search for other options** even when the app would list only official services. The button starts Anixart's built-in search. The patch does not change network settings or guarantee that a provider's videos are reachable.
+This patch for Anixart 11.1 and 11.2 shows **Search for other options** even when the app would list only official services. The button starts Anixart's built-in search. The patch does not change network settings or guarantee that a provider's videos are reachable.
 
 ### Remove telemetry
 
@@ -43,19 +43,19 @@ This patch disables analytics and telemetry collection: AppMetrica initializatio
 
 ## 📱 Compatibility
 
-- **Current release:** v2.3.0
+- **Published release:** v2.3.1 (Anixart 11.1)
 - **App:** Anixart
-- **Version:** 11.1
+- **Versions in current sources:** 11.1, 11.2
 - **Patches:** Always show other sources, Remove ads, Remove telemetry
 
 For Anixart 10.5, use the previous [v2.1.1 release](https://github.com/saneclacibos19/Anixart-patches/releases/tag/v2.1.1). For Anixart 10.0, use the [v1.0.0 release](https://github.com/Error404rt/Anixart-patches/releases/tag/v1.0.0).
 
 ## 🚀 Installation
 
-1. Install the original **Anixart 11.1**.
+1. Obtain the original **Anixart 11.1 or 11.2** APK.
 2. Open Morphe Manager.
 3. Click [Open in Morphe](https://morphe.software/add-source?github=saneclacibos19/Anixart-patches) or add https://github.com/saneclacibos19/Anixart-patches manually.
-4. Select **Always show other sources**, **Remove ads** and **Remove telemetry**.
+4. For **11.2**, import an MPP built from the current sources using the instructions below. Select **Always show other sources**, **Remove ads** and **Remove telemetry**.
 5. Build and install the patched application.
 
 ## 🛠️ Development

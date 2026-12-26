@@ -2,6 +2,7 @@ package app.error404rt.patches.anixart
 
 import app.error404rt.patches.shared.Constants.COMPATIBILITY_ANIXART
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 
 @Suppress("unused")
@@ -57,10 +58,17 @@ val anixartTelemetryPatch = bytecodePatch(
         )
 
         // Anixart's own playback telemetry reporter.
-        stubVoidMethods(
+        val telemetryMethods = mutableClassDefBy(
             "Lcom/swiftsoft/anixartd/utils/analytics/EpisodeTelemetryReporter;",
-            setOf("I11IlllI11", "IlIllIllll", "l1l1lI11I", "lll11l1lll", "lII1II1I1I"),
-        )
+        ).methods.filter { method ->
+            method.returnType == "V" && !method.name.startsWith("<") && method.implementation != null
+        }
+        if (telemetryMethods.isEmpty()) {
+            throw PatchException("EpisodeTelemetryReporter: telemetry methods not found")
+        }
+        telemetryMethods.forEach { method ->
+            method.addInstructions(0, "return-void")
+        }
 
         // Yandex Mobile Ads SDK initializer: do not initialize the ads SDK at all.
         val yandexAdsInitializer = mutableClassDefBy(

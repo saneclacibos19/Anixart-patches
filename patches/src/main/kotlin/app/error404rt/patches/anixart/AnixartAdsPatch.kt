@@ -45,6 +45,7 @@ val anixartAdsPatch = bytecodePatch(
         // 1) Banner strip + "Реклама" label: make the app's ad gate return false, force the
         // hide-strip branch in MainActivity.onCreate, and stop both programmatic strip builders.
         if (removeBannerAds != false) {
+            val adPredicateName = AdsSuppressedFingerprint.method.name
             AdsSuppressedFingerprint.method.addInstructions(
                 0,
                 "const/4 v0, 0x0\n" +
@@ -55,7 +56,7 @@ val anixartAdsPatch = bytecodePatch(
                 val instructions = method.implementation!!.instructions.toList()
                 val callIndex = instructions.indexOfFirst { instruction ->
                     val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                    reference?.definingClass == MAIN_PRESENTER && reference.name == AD_PREDICATE_METHOD
+                    reference?.definingClass == MAIN_PRESENTER && reference.name == adPredicateName
                 }
                 if (callIndex < 0) {
                     throw PatchException("MainActivity.onCreate: ad predicate call not found")
@@ -80,7 +81,7 @@ val anixartAdsPatch = bytecodePatch(
                 val instructions = method.implementation!!.instructions.toList()
                 val callIndex = instructions.indexOfFirst { instruction ->
                     val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                    reference?.definingClass == MAIN_PRESENTER && reference.name == AD_PREDICATE_METHOD
+                    reference?.definingClass == MAIN_PRESENTER && reference.name == adPredicateName
                 }
                 if (callIndex < 0) {
                     throw PatchException("MainActivity visibility handler: ad predicate call not found")

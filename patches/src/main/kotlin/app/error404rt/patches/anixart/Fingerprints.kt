@@ -11,20 +11,15 @@ private const val DISPLAY_COMPAT = "Lcom/swiftsoft/anixartd/utils/ui/DisplayComp
 private const val VIEWPORT_SIZE_CALCULATOR =
     "Lcom/swiftsoft/anixartd/utils/ui/ViewportSizeCalculator;"
 private const val MAIN_ACTIVITY = "Lcom/swiftsoft/anixartd/ui/activity/MainActivity;"
-private const val VISIBILITY_EVENT =
-    "Lcom/swiftsoft/anixartd/utils/events/lI1lIl11Il;"
-private const val REFRESH_EVENT =
-    "Lcom/swiftsoft/anixartd/utils/events/IlIlIlIlI1;"
 
 internal const val MAIN_PRESENTER =
     "Lcom/swiftsoft/anixartd/presentation/main/MainPresenter;"
-internal const val AD_PREDICATE_METHOD = "IIlI1Il111"
 
 internal const val KODIK_AD_ACTIVITY =
     "Lcom/swiftsoft/anixartd/ui/activity/kodik/KodikAdActivity;"
 
 /**
- * MainPresenter.IIlI1Il111(): Z in Anixart 11.1 (name is obfuscated, class name is not).
+ * MainPresenter's banner-ad predicate (name is obfuscated, class name is not).
  * It is the only Boolean-returning method in MainPresenter and the app's banner-ad gate:
  *  - MainActivity.onCreate hides the strip and skips the banner setup when it is true;
  *  - the fragment-visible event handler only loads a banner when it is true;
@@ -36,6 +31,7 @@ internal const val KODIK_AD_ACTIVITY =
 object AdsSuppressedFingerprint : Fingerprint(
     definingClass = MAIN_PRESENTER,
     returnType = "Z",
+    parameters = emptyList(),
 )
 
 /**
@@ -50,24 +46,32 @@ object MainActivityOnCreateFingerprint : Fingerprint(
 )
 
 /**
- * MainActivity.Il111llIll(lI1lIl11Il): fragment visibility handler. It shows the banner strip
+ * MainActivity's fragment visibility handler. It shows the banner strip
  * (height 50dp, "Реклама" label, BannerAdView visible) when the ad gate is true and the main
  * fragment becomes hidden. Patched to always take the hide-strip branch.
  */
 object MainActivityVisibilityEventFingerprint : Fingerprint(
     definingClass = MAIN_ACTIVITY,
     returnType = "V",
-    parameters = listOf(VISIBILITY_EVENT),
+    parameters = listOf("Lcom/swiftsoft/anixartd/utils/events/"),
+    filters = listOf(
+        methodCall(definingClass = MAIN_PRESENTER, returnType = "Z"),
+        methodCall(definingClass = "Landroid/view/View;", name = "setVisibility"),
+    ),
 )
 
 /**
- * MainActivity.ll1Il11IIl(IlIlIlIlI1): banner refresh handler, only reloads the banner ad.
+ * MainActivity's banner refresh handler.
  * Patched to return immediately.
  */
 object MainActivityRefreshEventFingerprint : Fingerprint(
     definingClass = MAIN_ACTIVITY,
     returnType = "V",
-    parameters = listOf(REFRESH_EVENT),
+    parameters = listOf("Lcom/swiftsoft/anixartd/utils/events/"),
+    filters = listOf(
+        methodCall(definingClass = MAIN_PRESENTER, returnType = "Z"),
+        methodCall(definingClass = "Lcom/yandex/mobile/ads/banner/BannerAdView;", name = "loadAd"),
+    ),
 )
 
 /**
